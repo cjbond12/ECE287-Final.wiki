@@ -74,9 +74,15 @@ A video demonstrating the fractal generator in action: [Fractal Generator Demo](
 ![State Machine Diagram](https://github.com/your-repo/images/state-machine-diagram.png)
 
 ## Citations
-1. Design methodology inspired by [Dr. Peter Jamieson’s examples](http://www.drpeterjamieson.com/teaching.html).
-2. VGA controller implementation adapted from publicly available FPGA resources.
-3. Fixed-point arithmetic concepts referenced from class materials and *Fundamentals of Digital Logic with Verilog Design* by Brown and Vranesic.
+1. https://rosinsmoke.wordpress.com/2019/03/03/fpgas-for-fractals/
+2. https://www.quora.com/How-do-you-design-and-build-an-FPGA-Mandelbrot-fractal-generator
+3. https://github.com/andrewsil1/MandelViewer
+4. https://hackaday.com/2018/12/09/fpga-used-vhdl-for-fractals/
+5. https://github.com/ttsiodras/MandelbrotInVHDL
+   Used this source to help figure out the VGA placement of the display.
+ 6. https://github.com/FSXAC/FPGAMandelbrot 
+   Used this source as a reference to get our model working. Required a lot of work to convert from System Verilog to Verilog.
+7. https://github.com/nobotro/fpga_mandelbrot_fractal
 
 ---
 
