@@ -80,7 +80,7 @@ A video demonstrating the fractal generator in action: [Fractal Generator Demo](
 4. https://hackaday.com/2018/12/09/fpga-used-vhdl-for-fractals/
 5. https://github.com/ttsiodras/MandelbrotInVHDL
    Used this source to help figure out the VGA placement of the display.
- 6. https://github.com/FSXAC/FPGAMandelbrot 
+6. https://github.com/FSXAC/FPGAMandelbrot 
    Used this source as a reference to get our model working. Required a lot of work to convert from System Verilog to Verilog.
 7. https://github.com/nobotro/fpga_mandelbrot_fractal
 
