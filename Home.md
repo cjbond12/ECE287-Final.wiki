@@ -99,44 +99,44 @@ This implementation leverages fixed-point arithmetic for efficient computation o
 ---
 
 ### Videos and Pictures:
-- [Video of the Mandelbrot Generator in Action](https://example.com/mandelbrot-demo)
-- [Detailed Setup and Rendering Process](https://example.com/mandelbrot-setup)
+Video of the Mandelbrot Generator: https://youtube.com/shorts/O06DklgDeBc?feature=share
+
 
 ---
 
 ### Citations
 
-- VGA Core: http://www.eecg.utoronto.ca/~jayar/ece241_06F/vga/vga-download.html  
-  Used as the core for generating VGA signals in our implementation.
+VGA Core: http://www.eecg.utoronto.ca/~jayar/ece241_06F/vga/vga-download.html  
+Used as the core for generating VGA signals in our implementation.
 
-- Debugging VGA Signals: https://blog.waynejohnson.net/doku.php/generating_vga_with_an_fpga  
-  Provided critical debugging techniques and adjustments for stable VGA output.
+Debugging VGA Signals: https://blog.waynejohnson.net/doku.php/generating_vga_with_an_fpga  
+Provided critical debugging techniques and adjustments for stable VGA output.
 
-- Mandelbrot Implementation (Part 1): https://somuch.guru/2020/08/25/mandelbrot-on-fpga-1/  
-  Key resource for understanding the basics of implementing the Mandelbrot Set on FPGA.
+Mandelbrot Implementation (Part 1): https://somuch.guru/2020/08/25/mandelbrot-on-fpga-1/  
+Resource for understanding and implementing the Mandelbrot Set on FPGA.
 
-- Mandelbrot Implementation (Part 2): https://somuch.guru/2020/12/31/mandelbrot-on-fpga-2/  
-  Detailed explanation of advanced techniques for fractal optimization.
+Mandelbrot Implementation (Part 2): https://somuch.guru/2020/12/31/mandelbrot-on-fpga-2/  
+Resource for understanding and implementing the Mandelbrot Set on FPGA.
 
-- Example Verilog Implementation: https://github.com/FSXAC/FPGAMandelbrot  
-  Primary reference for understanding efficient fractal rendering in Verilog.
+Example SystemVerilog Implementation: https://github.com/FSXAC/FPGAMandelbrot  
+Primary reference for understanding efficient fractal rendering.
 
-- Alternative Fractal Designs: https://github.com/nobotro/fpga_mandelbrot_fractal  
-  Used to compare and improve our fractal implementation.
+Alternative Fractal Designs: https://github.com/nobotro/fpga_mandelbrot_fractal  
+Used to compare and improve our fractal implementation.
 
-- FPGA-Based Fractals Overview: https://rosinsmoke.wordpress.com/2019/03/03/fpgas-for-fractals/  
-  Provided a high-level understanding of FPGA applications for fractals.
+FPGA-Based Fractals Overview: https://rosinsmoke.wordpress.com/2019/03/03/fpgas-for-fractals/  
+Provided some understanding of FPGA applications for fractals.
 
-- General Resources and References: https://quora.com/How-do-you-design-and-build-an-FPGA-Mandelbrot-fractal-generator  
-  Directed us to useful repositories and related information.
+General Resources and References: https://quora.com/How-do-you-design-and-build-an-FPGA-Mandelbrot-fractal-generator  
+Directed us to useful repositories and related information.
 
-- Comparison GitHub Repository: https://github.com/andrewsil1/MandelViewer  
-  Used to evaluate alternative rendering techniques.
+Comparison GitHub Repository: https://github.com/andrewsil1/MandelViewer  
+Provided another example of fractal generation.
 
-- VHDL Mandelbrot Example: https://hackaday.com/2018/12/09/fpga-used-vhdl-for-fractals/  
-  Highlighted challenges and solutions in VHDL implementations.
+VHDL Mandelbrot Example: https://hackaday.com/2018/12/09/fpga-used-vhdl-for-fractals/  
+Led me to a GitHub project on fractals (wasn't all that informative) with an example.
 
-- Advanced VHDL Design: https://github.com/ttsiodras/MandelbrotInVHDL  
-  Provided insights into VHDL-based fractal generation.
+Advanced VHDL Design: https://github.com/ttsiodras/MandelbrotInVHDL  
+Provided another example of fractal generation.
 
 
