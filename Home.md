@@ -38,11 +38,11 @@ The system ensures precision and performance using hardware-optimized multiplier
 The program implements the Mandelbrot Set fractal generator and offers the following features:
 
 1. **Zooming and Panning**:
-   - Users can zoom into specific regions of the fractal using switches \( \text{SW}[2:0] \).
-   - Panning is achieved by adjusting horizontal and vertical offsets with switches \( \text{SW}[5:3] \) and \( \text{SW}[8:6] \), respectively.
+   - Users can zoom into specific regions of the fractal using switches \(SW[2:0]\).
+   - Panning is achieved by adjusting horizontal and vertical offsets with switches \(SW[5:3] \) and \(SW[8:6] \), respectively.
 
 2. **Reset Functionality**:
-   - Pressing \( \text{KEY}[3] \) resets the fractal view to its default zoom level and coordinates.
+   - Pressing \(KEY[3]) resets the fractal view to its default zoom level and coordinates.
 
 3. **Real-time Rendering**:
    - The fractal is rendered pixel-by-pixel on the VGA display.
@@ -74,29 +74,27 @@ The program implements the Mandelbrot Set fractal generator and offers the follo
 ---
 
 ### Background:
-The Mandelbrot Set is a well-known fractal, defined mathematically by iterative calculations. It exhibits self-similar structures and infinite detail. Our project aims to harness FPGA hardware to visualize this complexity in real time.
+The Mandelbrot Set is a well-known fractal, defined mathematically by iterative calculations. It exhibits self-similar structures and infinite detail. Our project aims to harness FPGA hardware to visualize this complexity.
 
 This implementation leverages fixed-point arithmetic for efficient computation on hardware, as floating-point units are resource-intensive on FPGAs. The VGA display integration enables users to interact with and explore the fractal.
 
 ---
 
 ### Useful Tags for Understanding:
-- **Fixed-point Arithmetic**:
-  - Ensures precise fractal calculations using 10.22 format.
-- **VGA Core**:
-  - Facilitates rendering by translating pixel data into VGA signals.
-- **State Machine**:
-  - Manages the computation flow, ensuring efficient resource use.
+**Fixed-point Arithmetic**: Ensures precise fractal calculations using 10.22 format.
+
+**VGA Core**: Facilitates rendering by translating pixel data into VGA signals.
+
+**State Machine**: Manages the computation flow, ensuring efficient resource use.
 
 ---
 
 ### Protocols and Technologies Used:
-1. **VGA Signal Generation**:
-   - Configured to 320x240 resolution with 60Hz refresh rate.
-2. **Fixed-point Arithmetic**:
-   - Used for precise calculations of fractal points.
-3. **Switch-based Controls**:
-   - Simple hardware interface for user interaction.
+**VGA Signal Generation**: Configured to 320x240 resolution with 60Hz refresh rate.
+
+**Fixed-point Arithmetic**: Used for precise calculations of fractal points.
+
+**Switch-based Controls**: Simple hardware interface for user interaction.
 
 ---
 
@@ -106,7 +104,39 @@ This implementation leverages fixed-point arithmetic for efficient computation o
 
 ---
 
-### Citations:
-- **VGA Core Reference**: [University of Toronto VGA Core Documentation](http://www.eecg.toronto.edu/~jayar/ece241_08F/AudioVideoCores/vga/)
-- **Fixed-point Arithmetic Guide**: [Fixed-point Numbers and Calculations](https://example.com/fixed-point-guide)
+### Citations
+
+- VGA Core: http://www.eecg.utoronto.ca/~jayar/ece241_06F/vga/vga-download.html  
+  Used as the core for generating VGA signals in our implementation.
+
+- Debugging VGA Signals: https://blog.waynejohnson.net/doku.php/generating_vga_with_an_fpga  
+  Provided critical debugging techniques and adjustments for stable VGA output.
+
+- Mandelbrot Implementation (Part 1): https://somuch.guru/2020/08/25/mandelbrot-on-fpga-1/  
+  Key resource for understanding the basics of implementing the Mandelbrot Set on FPGA.
+
+- Mandelbrot Implementation (Part 2): https://somuch.guru/2020/12/31/mandelbrot-on-fpga-2/  
+  Detailed explanation of advanced techniques for fractal optimization.
+
+- Example Verilog Implementation: https://github.com/FSXAC/FPGAMandelbrot  
+  Primary reference for understanding efficient fractal rendering in Verilog.
+
+- Alternative Fractal Designs: https://github.com/nobotro/fpga_mandelbrot_fractal  
+  Used to compare and improve our fractal implementation.
+
+- FPGA-Based Fractals Overview: https://rosinsmoke.wordpress.com/2019/03/03/fpgas-for-fractals/  
+  Provided a high-level understanding of FPGA applications for fractals.
+
+- General Resources and References: https://quora.com/How-do-you-design-and-build-an-FPGA-Mandelbrot-fractal-generator  
+  Directed us to useful repositories and related information.
+
+- Comparison GitHub Repository: https://github.com/andrewsil1/MandelViewer  
+  Used to evaluate alternative rendering techniques.
+
+- VHDL Mandelbrot Example: https://hackaday.com/2018/12/09/fpga-used-vhdl-for-fractals/  
+  Highlighted challenges and solutions in VHDL implementations.
+
+- Advanced VHDL Design: https://github.com/ttsiodras/MandelbrotInVHDL  
+  Provided insights into VHDL-based fractal generation.
+
 
