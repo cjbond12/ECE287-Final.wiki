@@ -80,12 +80,27 @@ This implementation leverages fixed-point arithmetic for efficient computation o
 
 ---
 
-### Useful Tags for Understanding:
-**Fixed-point Arithmetic**: Ensures precise fractal calculations using 10.22 format.
+#### Useful Tags for Mandelbrot:
 
-**VGA Core**: Facilitates rendering by translating pixel data into VGA signals.
+**Fixed-point Representation (`10.22` format)**: Used for fractal calculations, dividing 32 bits into 10 integer bits and 22 fractional bits to represent real and imaginary parts with precision.
 
-**State Machine**: Manages the computation flow, ensuring efficient resource use.
+**`SCALE_FACTOR_*` Parameters**: Defines scaling values for zoom (`SCALE_FACTOR_STEP_X` and `SCALE_FACTOR_STEP_Y`) and height scaling (`SCALE_FACTOR_075`).
+
+**Fractal Bounds (`xmin`, `xmax`, `ymin`, `ymax`)**: Determines the visible range of the complex plane based on zoom and offsets.
+
+**Zoom Level (`zoom_level`)**: Adjusts the scale of the fractal view, with pre-defined width values for each zoom level.
+
+**Offset Levels (`h_offset_level`, `v_offset_level`)**: Configures horizontal and vertical offsets to pan the fractal view.
+
+**Iteration Limit (`iterations`)**: Sets the maximum number of iterations for the Mandelbrot calculation per pixel.
+
+**Escape Radius (`max_distance`)**: Defines the threshold \(|z|^2 > 16\) to determine whether a point escapes the Mandelbrot Set.
+
+**Color Mapping (`vga_colour`)**: Assigns colors to pixels based on the number of iterations before escape, creating a gradient effect.
+
+**State Machine (`state` module)**: Manages the computation flow through states like initialization, iteration, and plotting.
+
+**Registers (`REG_*`)**: Store intermediate values for \(a\), \(b\), and iteration count (\(n\)) during calculations.
 
 ---
 
@@ -119,22 +134,22 @@ Mandelbrot Implementation (Part 2): https://somuch.guru/2020/12/31/mandelbrot-on
 Resource for understanding and implementing the Mandelbrot Set on FPGA.
 
 Example SystemVerilog Implementation: https://github.com/FSXAC/FPGAMandelbrot  
-Primary reference for understanding efficient fractal rendering.
+Primary reference for understanding fractal rendering.
 
 Alternative Fractal Designs: https://github.com/nobotro/fpga_mandelbrot_fractal  
-Used to compare and improve our fractal implementation.
+Secondary reference for understanding fractal rendering.
 
 FPGA-Based Fractals Overview: https://rosinsmoke.wordpress.com/2019/03/03/fpgas-for-fractals/  
 Provided some understanding of FPGA applications for fractals.
 
 General Resources and References: https://quora.com/How-do-you-design-and-build-an-FPGA-Mandelbrot-fractal-generator  
-Directed us to useful repositories and related information.
+Led me to a GitHub project on fractals (wasn't all that informative).
 
 Comparison GitHub Repository: https://github.com/andrewsil1/MandelViewer  
 Provided another example of fractal generation.
 
 VHDL Mandelbrot Example: https://hackaday.com/2018/12/09/fpga-used-vhdl-for-fractals/  
-Led me to a GitHub project on fractals (wasn't all that informative) with an example.
+Led me to a GitHub project on fractals (wasn't all that informative). Came with an example.
 
 Advanced VHDL Design: https://github.com/ttsiodras/MandelbrotInVHDL  
 Provided another example of fractal generation.
