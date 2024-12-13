@@ -80,7 +80,7 @@ This implementation leverages fixed-point arithmetic for efficient computation o
 
 ---
 
-#### Useful Tags for Mandelbrot:
+### Useful Tags for Mandelbrot:
 
 **Fixed-point Representation (`10.22` format)**: Used for fractal calculations, dividing 32 bits into 10 integer bits and 22 fractional bits to represent real and imaginary parts with precision.
 
@@ -104,12 +104,13 @@ This implementation leverages fixed-point arithmetic for efficient computation o
 
 ---
 
-### Protocols and Technologies Used:
-**VGA Signal Generation**: Configured to 320x240 resolution with 60Hz refresh rate.
+#### Key Components:
 
-**Fixed-point Arithmetic**: Used for precise calculations of fractal points.
+**VGA (Core from University of Toronto)**: Handles VGA signal generation, sync, and pixel rendering for 320x240 resolution at 60Hz refresh rate.  
 
-**Switch-based Controls**: Simple hardware interface for user interaction.
+**Fixed-Point Arithmetic (10.22 Format)**: Used for fractal calculations, splitting 32-bit numbers into 10 integer and 22 fractional bits.  
+
+**Fractal Generator**: Computes the Mandelbrot iteration \(z_{n+1} = z_{n}^2 + c\) to determine whether each pixel is part of the Mandelbrot Set or escapes.  
 
 ---
 
