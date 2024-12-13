@@ -45,7 +45,7 @@ To determine if a pixel is part of the Mandelbrot Set, the program iteratively a
 
 If |z|^2 exceeds 16, the pixel is considered to have "escaped" the Mandelbrot Set. The process stops after 32 iterations or earlier if escape occurs.
 
-#### Visual Output
+### Visual Output
 The fractal is displayed on a monitor using a VGA interface. Each pixel is assigned a color based on the number of iterations required for it to escape:
 
 Iterations < 5: Black
