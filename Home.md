@@ -8,7 +8,7 @@ The objective of this project was to create a hardware-based Mandelbrot Set frac
 
 The fractal computation is performed using a modular design, with separate components for arithmetic calculations, user interface management, and VGA signal generation. The fractal points are computed iteratively based on the formula:
 
-\[ z_{n+1} = z_n^2 + c \]
+\ z_{n+1} = z_{n}^2 + c \
 
 Where \( z \) and \( c \) are complex numbers, represented in fixed-point 10.22 format. This format provides 10 bits for the integer part and 22 bits for the fractional part, ensuring precision for fractal calculations.
 
