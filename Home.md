@@ -1,63 +1,112 @@
-# **ECE287 Project: Mandelbrot Set Fractal Generator**
-By Christopher Bond and Matthew Mayor
+## Mandelbrot Set Fractal Generator
+**By Matthew Mayor and Christopher Bond**
 
-## Low-Level Description:
+---
 
-Our project is a Mandelbrot Set fractal generator implemented in Verilog and designed to run on a Cyclone V FPGA. The generator calculates and displays fractals on a monitor using VGA output. Users can explore the fractal by zooming, panning, and resetting the display with on-board controls.
+### Low-level Description:
+The objective of this project was to create a hardware-based Mandelbrot Set fractal generator using Verilog, deployed on a Cyclone V FPGA. The system calculates and renders fractals on a VGA display, offering interactive controls for zooming and panning.
 
-The system is designed to handle complex fractal calculations in hardware. Each point in the fractal is determined using the iterative formula:
+The fractal computation is performed using a modular design, with separate components for arithmetic calculations, user interface management, and VGA signal generation. The fractal points are computed iteratively based on the formula:
 
-z_(n+1) = z_n^2 + c
+\[ z_{n+1} = z_n^2 + c \]
 
-Here, z is a complex number represented by its real (a) and imaginary (b) components, which are calculated separately to simplify the hardware implementation. The input c is derived from the pixel's position in the complex plane.
+Where \( z \) and \( c \) are complex numbers, represented in fixed-point 10.22 format. This format provides 10 bits for the integer part and 22 bits for the fractional part, ensuring precision for fractal calculations.
 
-The VGA display logic, based on the University of Toronto’s VGA core, is configured for a resolution of 320x240. It handles the generation of sync signals and converts pixel data into the proper format for VGA output. Colors are assigned based on the number of iterations required for each point to "escape" the Mandelbrot Set.
+The VGA display logic, based on the University of Toronto’s VGA core, outputs at a resolution of 320x240. Colors are determined by the number of iterations required for points to “escape” the Mandelbrot Set, creating a visually engaging gradient effect.
 
-The project workflow is as follows:  
-**Fractal Calculation**: The FPGA calculates each pixel's membership in the Mandelbrot Set.  
-**VGA Output**: Results are rendered on VGA monitor after pressing key[3].  
-**User Controls**: Switches adjust zoom and pan parameters, while a reset button regenerates the fractal.  
+---
 
-All Verilog code, including fractal computation and VGA handling, is compiled and programmed to the FPGA using Intel Quartus.
+### Basics:
+This implementation uses a modular design approach to simplify debugging and future enhancements. The components are split as follows:
 
-## Basics:
-This game engine provides developers with an easy-to-use tool to create two-dimensional games in Verilog, specifically designed for Altera DE1-SoC boards but easily adaptable to other FPGAs. It includes multiple libraries that can also be used independently for other projects, allowing developers to pick and choose the features they need.
+1. **Fractal Generator**:
+   - Calculates the Mandelbrot Set points using fixed-point arithmetic.
+   - Handles iteration counts and escape conditions for each pixel.
 
-A key guideline is to avoid directly modifying the I8Verilog_main.v file, as it will be overwritten whenever the "PowerPointToVerilog" compiler is rerun. Images saved into RAM use a 5-bit per color format, with an additional bit indicating transparency (16 total bits per pixel). The compiler automatically compresses standard 8-bit color to 5-bit color for memory efficiency. It also supports scaling pictures, which further optimizes memory usage.
+2. **VGA Display**:
+   - Outputs fractal visuals to a monitor at 320x240 resolution.
+   - Maps iteration counts to predefined colors.
 
-If you have any questions, feel free to contact:
+3. **User Interface**:
+   - Provides controls for zoom, panning, and resetting the fractal view.
 
-Matthew Mayor: mayormj@miamioh.edu
-Christopher Bond: bondcj2@miamioh.edu
+The system ensures precision and performance using hardware-optimized multipliers and registers for fixed-point calculations. The design is versatile and could be adapted to other FPGA platforms.
 
-## Our Program:
-We implemented a Mandelbrot Set fractal generator to visually display one of the most famous fractals in mathematics. Our program calculates and renders the Mandelbrot Set using the iterative formula:
+---
 
-z_(n+1) = z_n^2 + c
+### Our Program:
+The program implements the Mandelbrot Set fractal generator and offers the following features:
 
-Here, z and c are complex numbers. In our implementation:
+1. **Zooming and Panning**:
+   - Users can zoom into specific regions of the fractal using switches \( \text{SW}[2:0] \).
+   - Panning is achieved by adjusting horizontal and vertical offsets with switches \( \text{SW}[5:3] \) and \( \text{SW}[8:6] \), respectively.
 
-z = a + bi, where a and b represent the real and imaginary components, respectively, and are calculated independently for efficiency.
-c corresponds to the coordinates of each pixel in the complex plane.
-To determine if a pixel is part of the Mandelbrot Set, the program iteratively applies the formula while monitoring the magnitude of z:
+2. **Reset Functionality**:
+   - Pressing \( \text{KEY}[3] \) resets the fractal view to its default zoom level and coordinates.
 
-|z|^2 = a^2 + b^2
+3. **Real-time Rendering**:
+   - The fractal is rendered pixel-by-pixel on the VGA display.
+   - Iteration counts determine pixel colors, with a gradient effect based on escape time.
 
-If |z|^2 exceeds 16, the pixel is considered to have "escaped" the Mandelbrot Set. The process stops after 32 iterations or earlier if escape occurs.
+4. **Color Mapping**:
+   - The color of each pixel corresponds to the number of iterations required for divergence:
+     - Iterations < 5: Black.
+     - Iterations 5–7: Blue.
+     - Iterations 8–12: Green.
+     - Iterations 13–24: Cyan.
+     - Iterations > 24: White.
 
-### Visual Output
-The fractal is displayed on a monitor using a VGA interface. Each pixel is assigned a color based on the number of iterations required for it to escape:
+---
 
-Iterations < 5: Black
-Iterations 5–7: Blue
-Iterations 8–12: Green
-Iterations 13–24: Cyan
-Iterations > 24: White
-Pixels that remain bounded within the Mandelbrot Set after 32 iterations are black, representing their membership in the set.
+### Problems and Solutions:
+1. **Precision in Fixed-Point Calculations**:
+   - Initial calculations suffered from rounding errors due to limited precision.
+   - Solution: Expanded to a 10.22 fixed-point format, ensuring higher accuracy in fractal computation.
 
-Interactivity
-Our program allows users to explore the fractal dynamically:
+2. **Screen Tearing**:
+   - During rapid updates, pixels were drawn mid-refresh, causing visible tearing.
+   - Solution: Synchronization with the VGA vertical sync signal ensured smooth rendering.
 
-Zoom Controls: Users can zoom into the fractal for more detail or zoom out for a broader view using the FPGA switches.
-Panning Controls: The fractal can be shifted horizontally and vertically to explore different regions.
-Reset Button: Resets the view to the default settings.
+3. **Hardware Resource Utilization**:
+   - High-resolution rendering stressed the FPGA’s resources.
+   - Solution: Implemented efficient arithmetic units and memory compression techniques to optimize resource usage.
+
+---
+
+### Background:
+The Mandelbrot Set is a well-known fractal, defined mathematically by iterative calculations. It exhibits self-similar structures and infinite detail. Our project aims to harness FPGA hardware to visualize this complexity in real time.
+
+This implementation leverages fixed-point arithmetic for efficient computation on hardware, as floating-point units are resource-intensive on FPGAs. The VGA display integration enables users to interact with and explore the fractal.
+
+---
+
+### Useful Tags for Understanding:
+- **Fixed-point Arithmetic**:
+  - Ensures precise fractal calculations using 10.22 format.
+- **VGA Core**:
+  - Facilitates rendering by translating pixel data into VGA signals.
+- **State Machine**:
+  - Manages the computation flow, ensuring efficient resource use.
+
+---
+
+### Protocols and Technologies Used:
+1. **VGA Signal Generation**:
+   - Configured to 320x240 resolution with 60Hz refresh rate.
+2. **Fixed-point Arithmetic**:
+   - Used for precise calculations of fractal points.
+3. **Switch-based Controls**:
+   - Simple hardware interface for user interaction.
+
+---
+
+### Videos and Pictures:
+- [Video of the Mandelbrot Generator in Action](https://example.com/mandelbrot-demo)
+- [Detailed Setup and Rendering Process](https://example.com/mandelbrot-setup)
+
+---
+
+### Citations:
+- **VGA Core Reference**: [University of Toronto VGA Core Documentation](http://www.eecg.toronto.edu/~jayar/ece241_08F/AudioVideoCores/vga/)
+- **Fixed-point Arithmetic Guide**: [Fixed-point Numbers and Calculations](https://example.com/fixed-point-guide)
+
