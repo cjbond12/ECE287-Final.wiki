@@ -4,79 +4,78 @@
 ---
 
 ### Low-level Description:
-The objective of this project was to create a hardware-based Mandelbrot Set fractal generator using Verilog, deployed on a Cyclone V FPGA. The system calculates and renders fractals on a VGA display, offering interactive controls for zooming and panning.
+The goal of this project was to make a hardware-based Mandelbrot Set fractal generator using Verilog, deployed on a DE1-SoC FPGA. The system calculates and renders fractals on a VGA display, with controls for zooming and adjustment.
 
-The fractal computation is performed using a modular design, with separate components for arithmetic calculations, user interface management, and VGA signal generation. The fractal points are computed iteratively based on the formula:
+The fractal computation is performed using arithmetic calculations. The fractal points are computed iteratively based on the formula:
 
-\ z_{n+1} = z_{n}^2 + c \
+z_{n+1} = z_{n}^2 + c
 
-Where \( z \) and \( c \) are complex numbers, represented in fixed-point 10.22 format. This format provides 10 bits for the integer part and 22 bits for the fractional part, ensuring precision for fractal calculations.
+Where \( z \) and \( c \) are complex numbers, represented in fixed-point 10.22 format. This format provides 10 bits for the integer part and 22 bits for the fractional part.
 
-The VGA display logic, based on the University of Toronto’s VGA core, outputs at a resolution of 320x240. Colors are determined by the number of iterations required for points to “escape” the Mandelbrot Set, creating a visually engaging gradient effect.
+The VGA display logic, based on the University of Toronto’s VGA core, outputs at a resolution of 320x240. Colors are determined by the number of iterations required for points to “escape” the Mandelbrot Set, creating a gradient effect.
 
 ---
 
 ### Basics:
-This implementation uses a modular design approach to simplify debugging and future enhancements. The components are split as follows:
+The components are split as follows:
+**Fractal Generator**:
+Calculates the Mandelbrot Set points using fixed-point arithmetic.
+Handles iteration counts and escape conditions for each pixel.
 
-1. **Fractal Generator**:
-   - Calculates the Mandelbrot Set points using fixed-point arithmetic.
-   - Handles iteration counts and escape conditions for each pixel.
+**VGA Display**:
+Outputs fractal visuals to a monitor at 320x240 resolution.
+Maps iteration counts to predefined colors.
 
-2. **VGA Display**:
-   - Outputs fractal visuals to a monitor at 320x240 resolution.
-   - Maps iteration counts to predefined colors.
-
-3. **User Interface**:
-   - Provides controls for zoom, panning, and resetting the fractal view.
-
-The system ensures precision and performance using hardware-optimized multipliers and registers for fixed-point calculations. The design is versatile and could be adapted to other FPGA platforms.
+**User Interface**:
+Provides controls for zoom, panning, and resetting the fractal view.
 
 ---
 
 ### Our Program:
-The program implements the Mandelbrot Set fractal generator and offers the following features:
+Mandelbrot Set fractal generator and has the following user controls:
 
-1. **Zooming and Panning**:
-   - Users can zoom into specific regions of the fractal using switches \(SW[2:0]\).
-   - Panning is achieved by adjusting horizontal and vertical offsets with switches \(SW[5:3] \) and \(SW[8:6] \), respectively.
+**Zooming and Panning**:
+Users can zoom into specific regions of the fractal using switches \(SW[2:0]\) (7 combinations 3b'000 - 3b'111).
+Panning is achieved by adjusting horizontal and vertical offsets with switches \(SW[5:3] \) and \(SW[8:6] \) (7 combinations 3b'000 - 3b'111).
 
-2. **Reset Functionality**:
-   - Pressing \(KEY[3]) resets the fractal view to its default zoom level and coordinates.
+**Reset Functionality**:
+Pressing \(KEY[3]) regenerates the fractal based on current offsets and zoom values.
 
-3. **Real-time Rendering**:
-   - The fractal is rendered pixel-by-pixel on the VGA display.
-   - Iteration counts determine pixel colors, with a gradient effect based on escape time.
+**Rendering**:
+The fractal is rendered pixel-by-pixel on the VGA display.
+Iteration counts determine pixel colors, with a gradient effect based on escape time.
 
-4. **Color Mapping**:
-   - The color of each pixel corresponds to the number of iterations required for divergence:
-     - Iterations < 5: Black.
-     - Iterations 5–7: Blue.
-     - Iterations 8–12: Green.
-     - Iterations 13–24: Cyan.
-     - Iterations > 24: White.
+**Color Mapping**:
+The color of each pixel corresponds to the number of iterations:
+  Iterations < 5: Black.
+  Iterations 5–7: Blue.
+  Iterations 8–12: Green.
+  Iterations 13–24: Cyan.
+  Iterations > 24: White.
 
 ---
 
-### Problems and Solutions:
-1. **Precision in Fixed-Point Calculations**:
-   - Initial calculations suffered from rounding errors due to limited precision.
-   - Solution: Expanded to a 10.22 fixed-point format, ensuring higher accuracy in fractal computation.
+A lot of the example code we found online was written in SystemVerilog, but I have never seen System Verilog or know how it works. Since we had no experience with SystemVerilog, it was somewhat hard to understand what was going on and how. We looked up comparison guides and general system verilog documentation to refer to when looking at commands.
 
-2. **Screen Tearing**:
-   - During rapid updates, pixels were drawn mid-refresh, causing visible tearing.
-   - Solution: Synchronization with the VGA vertical sync signal ensured smooth rendering.
+Another issue we had was the display didn’t show anything at all first couple of tries. Found out that the VGA synchronization signals were not correctly configured and the monitor's inability to detect the signal. After making sure the synchronization parameters to match the VGA protocol specifications, we got a display.
 
-3. **Hardware Resource Utilization**:
-   - High-resolution rendering stressed the FPGA’s resources.
-   - Solution: Implemented efficient arithmetic units and memory compression techniques to optimize resource usage.
+Instead of the Mandelbrot fractal, the screen displayed the "eye of Sauron". We had an issue with our fixed-point arithmetic and had scaling errors causing iterations to make circles instead of a fractal. Changed the scaling constants and step sizes until the fractal appeared.
+
+Even after solving the other issues, the fractal displayed occasional tearing and random pixels due to updates happening during the refresh.  
+*What We Tried:*  
+Adding delays to prevent updates during active refresh periods. (sorta worked but ended up breaking and overall made more issues) 
+Adjusting the VGA timing parameters.  (broke worse)
+
+overall if you just press key3, it should work. Reset till it goes away.
 
 ---
 
 ### Background:
-The Mandelbrot Set is a well-known fractal, defined mathematically by iterative calculations. It exhibits self-similar structures and infinite detail. Our project aims to harness FPGA hardware to visualize this complexity.
+The Mandelbrot Set is a well-known fractal, defined mathematically by iterative calculations. It exhibits self-similar structures and infinite detail.
 
-This implementation leverages fixed-point arithmetic for efficient computation on hardware, as floating-point units are resource-intensive on FPGAs. The VGA display integration enables users to interact with and explore the fractal.
+This program uses fixed-point arithmetic for efficient computation on hardware, as floating-points are resource-intensive on FPGAs. The DE1-Soc doesn't have any dedicated floating-point hardware (that I found looking online). The board has DSP blocks that are made for fixed-point operations. While you can do floating-point it would take up more logic elements and overall be a bad idea on the DE1. 
+
+The VGA display enables users to move and regenerate the fractal.
 
 ---
 
