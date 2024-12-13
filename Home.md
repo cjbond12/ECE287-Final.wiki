@@ -29,3 +29,35 @@ If you have any questions, feel free to contact:
 
 Matthew Mayor: mayormj@miamioh.edu
 Christopher Bond: bondcj2@miamioh.edu
+
+### Our Program:
+We implemented a Mandelbrot Set fractal generator to visually display one of the most famous fractals in mathematics. Our program calculates and renders the Mandelbrot Set using the iterative formula:
+
+z_(n+1) = z_n^2 + c
+
+Here, z and c are complex numbers. In our implementation:
+
+z = a + bi, where a and b represent the real and imaginary components, respectively, and are calculated independently for efficiency.
+c corresponds to the coordinates of each pixel in the complex plane.
+To determine if a pixel is part of the Mandelbrot Set, the program iteratively applies the formula while monitoring the magnitude of z:
+
+|z|^2 = a^2 + b^2
+
+If |z|^2 exceeds 16, the pixel is considered to have "escaped" the Mandelbrot Set. The process stops after 32 iterations or earlier if escape occurs.
+
+Visual Output
+The fractal is displayed on a monitor using a VGA interface. Each pixel is assigned a color based on the number of iterations required for it to escape:
+
+Iterations < 5: Black
+Iterations 5–7: Blue
+Iterations 8–12: Green
+Iterations 13–24: Cyan
+Iterations > 24: White
+Pixels that remain bounded within the Mandelbrot Set after 32 iterations are black, representing their membership in the set.
+
+Interactivity
+Our program allows users to explore the fractal dynamically:
+
+Zoom Controls: Users can zoom into the fractal for more detail or zoom out for a broader view using the FPGA switches.
+Panning Controls: The fractal can be shifted horizontally and vertically to explore different regions.
+Reset Button: Resets the view to the default settings.
