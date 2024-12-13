@@ -68,6 +68,14 @@ Adjusting the VGA timing parameters.  (broke worse)
 
 overall if you just press key3, it should work. Reset till it goes away.
 
+Coolest issues we had generating:
+
+Eye of Sauron
+![IMG_20241213_113107 (1)](https://github.com/user-attachments/assets/39a56552-994d-490d-a5f7-4f7e17f2c1d2)
+
+Screen tearing
+![IMG_20241213_113107](https://github.com/user-attachments/assets/ae662c08-6f32-48d1-a125-8d3215534d43)
+
 ---
 
 ### Background:
@@ -116,6 +124,11 @@ The VGA display enables users to move and regenerate the fractal.
 ### Videos and Pictures:
 Video of the Mandelbrot Generator: https://youtube.com/shorts/O06DklgDeBc?feature=share
 
+Final display (didn't use anything past red. looked bad)
+![VID_20241212_103231259_exported_13442](https://github.com/user-attachments/assets/8da0a9e2-6b52-450e-aed8-7cb7c46cdf4f)
+
+Playing with the output colors
+![IMG_20241213_113108 (4)](https://github.com/user-attachments/assets/4fb6e9cb-21c9-45e5-9538-71e0232c07fa)
 
 ---
 
