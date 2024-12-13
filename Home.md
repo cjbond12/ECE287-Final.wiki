@@ -55,7 +55,7 @@ The color of each pixel corresponds to the number of iterations:
 
 ---
 
-A lot of the example code we found online was written in SystemVerilog, but I have never seen System Verilog or know how it works. Since we had no experience with SystemVerilog, it was somewhat hard to understand what was going on and how. We looked up comparison guides and general system verilog documentation to refer to when looking at commands.
+A lot of the example code we found online was written in System Verilog, but I have never seen System Verilog or know how it works. Since we had no experience with System Verilog, it was somewhat hard to understand what was going on and how. We looked up comparison guides and general System Verilog documentation to refer to when looking at commands.
 
 Another issue we had was the display didn’t show anything at all first couple of tries. Found out that the VGA synchronization signals were not correctly configured and the monitor's inability to detect the signal. After making sure the synchronization parameters to match the VGA protocol specifications, we got a display.
 
