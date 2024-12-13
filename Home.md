@@ -18,7 +18,7 @@ The project workflow is as follows:
 **VGA Output**: Results are rendered on VGA monitor after pressing key[3].  
 **User Controls**: Switches adjust zoom and pan parameters, while a reset button regenerates the fractal.  
 
-All Verilog code, including fractal computation and VGA handling, is compiled and programmed to the FPGA using Intel Quartus. This project demonstrates how hardware can be leveraged for complex mathematical visualizations.
+All Verilog code, including fractal computation and VGA handling, is compiled and programmed to the FPGA using Intel Quartus.
 
 ### Basics:
 This game engine provides developers with an easy-to-use tool to create two-dimensional games in Verilog, specifically designed for Altera DE1-SoC boards but easily adaptable to other FPGAs. It includes multiple libraries that can also be used independently for other projects, allowing developers to pick and choose the features they need.
