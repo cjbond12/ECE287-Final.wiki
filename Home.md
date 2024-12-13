@@ -1,7 +1,7 @@
 # **ECE287 Project: Mandelbrot Set Fractal Generator**
 By Christopher Bond and Matthew Mayor
 
-### Low-Level Description:
+## Low-Level Description:
 
 Our project is a Mandelbrot Set fractal generator implemented in Verilog and designed to run on a Cyclone V FPGA. The generator calculates and displays fractals on a monitor using VGA output. Users can explore the fractal by zooming, panning, and resetting the display with on-board controls.
 
@@ -30,7 +30,7 @@ If you have any questions, feel free to contact:
 Matthew Mayor: mayormj@miamioh.edu
 Christopher Bond: bondcj2@miamioh.edu
 
-### Our Program:
+## Our Program:
 We implemented a Mandelbrot Set fractal generator to visually display one of the most famous fractals in mathematics. Our program calculates and renders the Mandelbrot Set using the iterative formula:
 
 z_(n+1) = z_n^2 + c
